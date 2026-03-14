@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Expense Tracker Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/webjars/chart.js/4.4.2/dist/chart.umd.js"></script>
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Spring Boot + MySQL + AI</p>
+            <h1>AI Expense Tracker</h1>
+            <p class="hero-copy">Track income, classify expenses, forecast monthly spending, and surface unusual patterns from one dashboard.</p>
+            <p class="hero-copy"><a class="link" href="/">Home</a></p>
+        </div>
+        <div class="balance-card">
+            <p>Total Balance</p>
+            <h2 id="balanceAmount">Rs 0.00</h2>
+            <div class="mini-stats">
+                <span>Income: <strong id="incomeAmount">Rs 0.00</strong></span>
+                <span>Expense: <strong id="expenseAmount">Rs 0.00</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <article class="card stat-card">
+            <p class="stat-label">Predicted Monthly Expense</p>
+            <h3 id="predictedExpenseAmount">Rs 0.00</h3>
+            <p id="predictionMeta" class="stat-copy">Waiting for expense history.</p>
+        </article>
+        <article class="card stat-card">
+            <p class="stat-label">AI Alerts</p>
+            <h3 id="alertCount">0</h3>
+            <p class="stat-copy">Unusual expense spikes detected from your history.</p>
+        </article>
+    </section>
+
+    <main class="content-grid">
+        <section class="card">
+            <h3 id="formHeading">Add Transaction</h3>
+            <form id="transactionForm">
+                <input type="hidden" id="transactionId">
+
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" placeholder="Salary, Groceries..." required>
+
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="OTHERS">Auto / Others</option>
+                    <option value="FOOD">Food</option>
+                    <option value="TRAVEL">Travel</option>
+                    <option value="BILLS">Bills</option>
+                    <option value="SHOPPING">Shopping</option>
+                </select>
+                <button type="button" class="secondary-btn inline-btn" id="suggestCategoryBtn">Suggest Category</button>
+                <p id="categoryHint" class="field-hint">Choose Auto / Others to let the AI suggest a category for expense items.</p>
+
+                <label for="type">Type</label>
+                <select id="type" name="type" required>
+                    <option value="INCOME">Income</option>
+                    <option value="EXPENSE">Expense</option>
+                </select>
+
+                <label for="amount">Amount</label>
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" required>
+
+                <label for="date">Date</label>
+                <input id="date" name="date" type="date" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3" placeholder="Optional note"></textarea>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Transaction</button>
+                    <button type="button" class="secondary-btn" id="cancelEditBtn">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>AI Insights</h3>
+            <div id="aiInsights" class="summary-list"></div>
+
+            <h3 class="summary-heading">Unusual Spending Alerts</h3>
+            <div id="aiAlerts" class="summary-list"></div>
+
+            <h3>Category-wise Expenses</h3>
+            <div id="categorySummary" class="summary-list"></div>
+
+            <h3 class="summary-heading">Monthly Expense Summary</h3>
+            <div id="monthlySummary" class="summary-list"></div>
+        </section>
+    </main>
+
+    <section class="card chart-card">
+        <div class="table-header">
+            <h3>Category Spending Chart</h3>
+        </div>
+        <p id="categoryChartEmpty" class="field-hint">Add a few expenses to see the category chart.</p>
+        <div class="chart-wrapper">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card table-card">
+        <div class="table-header">
+            <h3>All Transactions</h3>
+            <button id="refreshBtn" class="secondary-btn">Refresh</button>
+        </div>
+
+        <div id="messageBox" class="message"></div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="transactionTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

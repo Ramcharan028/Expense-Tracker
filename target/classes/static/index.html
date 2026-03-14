@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Expense Tracker Home</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Spring Boot + MySQL + AI</p>
+            <h1>AI Expense Tracker</h1>
+            <p class="hero-copy">Start by entering your monthly income, then continue to the dashboard to add expenses and view AI insights.</p>
+        </div>
+    </header>
+
+    <main class="content-grid">
+        <section class="card">
+            <h3>Monthly Income</h3>
+            <form id="monthlyIncomeForm">
+                <label for="incomeMonth">Month</label>
+                <input id="incomeMonth" name="incomeMonth" type="month" required>
+
+                <label for="monthlyIncome">Monthly Income Amount</label>
+                <input id="monthlyIncome" name="monthlyIncome" type="number" min="0.01" step="0.01" placeholder="e.g., 50000" required>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save & Continue</button>
+                    <button type="button" class="secondary-btn" id="goToDashboardBtn">Make Expense</button>
+                </div>
+                <div id="homeMessageBox" class="message"></div>
+            </form>
+            <p class="field-hint">This saves a single "Monthly Income" record for the selected month.</p>
+        </section>
+
+        <section class="card">
+            <h3>What You Can Do Next</h3>
+            <div class="summary-list">
+                <div class="summary-item"><span>Add expenses and incomes on the dashboard</span></div>
+                <div class="summary-item"><span>Use AI to suggest categories for expenses</span></div>
+                <div class="summary-item"><span>View predictions, insights, and unusual spend alerts</span></div>
+            </div>
+            <p class="field-hint">Dashboard link: <a class="link" href="/dashboard">/dashboard</a></p>
+        </section>
+    </main>
+</div>
+
+<script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+com/example/expensetracker/dto/CategoryExpenseSummary.class
+com/example/expensetracker/dto/BalanceSummary.class
+com/example/expensetracker/config/WebConfig.class
+com/example/expensetracker/ai/AiExpenseServiceImpl.class
+com/example/expensetracker/controller/AiController.class
+com/example/expensetracker/service/TransactionServiceImpl.class
+com/example/expensetracker/dto/CategorizeExpenseResponse.class
+com/example/expensetracker/model/Transaction.class
+com/example/expensetracker/dto/AiInsightsResponse.class
+com/example/expensetracker/dto/MonthlyExpenseSummary.class
+com/example/expensetracker/model/TransactionType.class
+com/example/expensetracker/dto/AiPredictionResponse.class
+com/example/expensetracker/repository/TransactionRepository.class
+com/example/expensetracker/controller/TransactionController.class
+com/example/expensetracker/service/TransactionService.class
+com/example/expensetracker/dto/CategorizeExpenseRequest.class
+com/example/expensetracker/model/Category.class
